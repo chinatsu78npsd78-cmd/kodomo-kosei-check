@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>風・火・水 子どもの個性チェック</title>
+<meta name="claude:search" content="親が子どもの毎日の様子について24の質問に答えると、ひらめきの風の子・まっすぐな火の子・自分流の水の子など7つの個性タイプと、最近の心のお天気がわかる診断アプリ。結果ではその子の強みと、声かけ・環境・生活リズムの関わり方が表示される。パステル調で、風・火・水のかわいいキャラクターのイラストつき。個性診断、タイプ診断、子育てチェックリスト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#ffffff;--card:#ffffff;--ink:#3b302c;--sub:#a0644f;
+--line:#f1e6df;--pink:#d6303a;
+--w:#a9c48f;--f:#eda58f;--m:#a9c4dc;--y:#f8ee98;--soft:#fbf6f1}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "M PLUS Rounded 1c","Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+h1,.tname{color:var(--pink)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:8px 0 12px;font-weight:900;text-align:center}
+h2{font-size:22px;line-height:1.35;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px}
+.hero{margin:-20px -16px 0}.hero svg{width:100%;height:auto;display:block}
+.lead{text-align:center;color:var(--sub);font-size:17px}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.meta span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px}
+label{display:block;font-weight:700;margin:0 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;min-height:48px}
+.go{display:block;width:100%;background:var(--pink);color:#fff;font-size:18px;font-weight:700;padding:14px;margin-top:16px;box-shadow:0 5px 0 #a8222b}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #a8222b}
+.note{font-size:13px;color:var(--sub);margin-top:16px}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:99px;transition:width .3s}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub);margin:4px 0 8px;gap:8px}
+.qcard{background:var(--card);border-radius:28px;padding:28px 20px;margin-top:20px;border:1px solid var(--line)}
+.qcard svg{width:84px;height:84px;display:block;margin:0 auto 10px}
+.qtext{font-size:clamp(20px,5vw,24px);font-weight:700;line-height:1.5;text-align:center;margin:0 0 22px}
+.ans{display:grid;gap:10px}
+.ans button{background:var(--soft);color:var(--ink);border:2px solid var(--line);font-size:18px;font-weight:700;padding:12px}
+.ans button[data-v="-1"]{background:#fff;color:var(--sub);font-size:16px;min-height:44px;padding:8px;border-style:dashed}
+.ans button[aria-pressed=true]{border-color:var(--pink);background:#fdeeea}
+.back{background:none;color:var(--sub);font-size:15px;min-height:44px;padding:0 6px;text-decoration:underline}
+.res{background:var(--card);border-radius:28px;padding:24px 20px;margin-top:16px;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--pink);margin-bottom:4px}
+.type{text-align:center}
+.type .icons{display:flex;justify-content:center;gap:6px}
+.type .icons svg{width:110px;height:110px}
+.tname{font-size:clamp(28px,7vw,38px);font-weight:900;line-height:1.2;margin:6px 0 8px}
+.tlead{font-size:18px;font-weight:700}
+.rows{display:grid;gap:12px;margin-top:6px}
+.row{display:grid;grid-template-columns:3em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-weight:700}
+.row .bar{height:16px}
+.row span:last-child{text-align:right;font-size:14px;color:var(--sub)}
+ul.gifts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.gifts li{background:var(--y);border-radius:14px;padding:10px 14px;font-weight:700}
+.tips{display:grid;gap:10px}
+.tip{border-radius:16px;padding:12px 14px;background:var(--soft)}
+.tip b{display:block;font-size:14px;color:var(--pink)}
+.weather{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.weather svg{width:72px;height:72px;flex:none}
+.apps{display:grid;gap:10px}.app{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:18px;padding:12px}.app svg{width:56px;height:56px}.app b{display:block;font-size:17px}.app p{margin:0;font-size:15px}.app .open,.app .soon{grid-column:1/-1;text-align:center;border-radius:14px;padding:10px;font-weight:700;text-decoration:none}.app .open{background:var(--pink);color:#fff}.app .soon{background:#fff;color:var(--sub);border:2px dashed var(--line)}
+.mama{background:#eef3e6;border-radius:22px;padding:20px;font-size:17px;font-weight:700;text-align:center}
+.btns{display:grid;gap:10px;margin-top:20px}
+.sub{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:700;padding:12px}
+.toast{text-align:center;font-size:14px;color:var(--pink);min-height:1.5em;margin-top:6px}
+.wfill{fill:var(--w)}.ffill{fill:var(--f)}.mfill{fill:var(--m)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="face"><circle cx="-12" cy="6" r="5.5" fill="#2b2b2b"/><circle cx="12" cy="6" r="5.5" fill="#2b2b2b"/><path d="M-6 15 Q0 24 6 15Z" fill="#d6303a"/></g>
+  <symbol id="i-w" viewBox="-70 -70 140 140"><g stroke="#a9c48f" stroke-width="7" fill="none" stroke-linecap="round"><path d="M-68 -22 H-40 C-28 -22 -24 -34 -31 -40 C-37 -45 -46 -40 -42 -32"/><path d="M-66 4 H-44"/><path d="M-68 30 H-38 C-26 30 -22 42 -29 48 C-35 53 -44 48 -40 40"/></g><g fill="#a9c48f"><circle cx="2" cy="6" r="30"/><circle cx="-20" cy="14" r="20"/><circle cx="26" cy="14" r="20"/><circle cx="12" cy="-16" r="22"/><circle cx="-10" cy="-10" r="18"/><rect x="-20" y="14" width="46" height="20"/></g><g fill="#cfe0b8"><ellipse cx="52" cy="-40" rx="11" ry="6" transform="rotate(-30 52 -40)"/><ellipse cx="58" cy="44" rx="9" ry="5" transform="rotate(20 58 44)"/></g><use href="#face" x="2" y="4"/></symbol>
+  <symbol id="i-f" viewBox="-70 -70 140 140"><path d="M0 -64 C24 -36 50 -18 46 18 C43 46 22 60 0 60 C-22 60 -43 46 -46 18 C-49 -6 -30 -16 -24 -38 C-14 -20 -6 -28 0 -64Z" fill="#eda58f"/><path d="M2 -18 C14 -2 28 10 26 28 C24 42 14 50 2 50 C-12 50 -22 42 -24 28 C-26 12 -16 4 -10 -8 C-4 2 0 -2 2 -18Z" fill="#f6c9b4"/><use href="#face" y="20"/></symbol>
+  <symbol id="i-m" viewBox="-70 -70 140 140"><path d="M0 -62 C24 -26 46 -2 46 24 A46 46 0 0 1 -46 24 C-46 -2 -24 -26 0 -62Z" fill="#a9c4dc"/><ellipse cx="-24" cy="2" rx="6" ry="12" transform="rotate(25 -24 2)" fill="#dbe7f1"/><use href="#face" y="20"/></symbol>
+  <symbol id="i-sun" viewBox="-70 -70 140 140"><g fill="#f3df72"><path d="M-8 -50 L0 -66 L8 -50Z"/><path d="M-8 50 L0 66 L8 50Z"/><path d="M-50 -8 L-66 0 L-50 8Z"/><path d="M50 -8 L66 0 L50 8Z"/><path d="M-30 -42 L-46 -46 L-42 -30Z"/><path d="M30 -42 L46 -46 L42 -30Z"/><path d="M-30 42 L-46 46 L-42 30Z"/><path d="M30 42 L46 46 L42 30Z"/></g><circle r="38" fill="#f8ee98"/><use href="#face" y="-2"/></symbol>
+ </defs>
+</svg>
+
+<main id="app">
+ <section class="hero">
+  <svg viewBox="0 0 600 340" role="img" aria-label="風・火・水の3つのキャラクター">
+   <circle cx="30" cy="220" r="175" fill="#fbf4cf"/>
+   <circle cx="610" cy="30" r="130" fill="#f8e1d8"/>
+   <g fill="#f8ee98"><circle cx="250" cy="30" r="9"/><circle cx="300" cy="62" r="5"/><circle cx="360" cy="24" r="7"/><circle cx="420" cy="80" r="5"/><circle cx="200" cy="70" r="4"/><circle cx="560" cy="230" r="8"/><circle cx="520" cy="300" r="5"/><circle cx="150" cy="30" r="6"/></g>
+   <g fill="#eda58f"><path d="M470 160 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/><path d="M110 300 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/></g>
+   <g fill="#e6c766"><path d="M330 300 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/></g>
+   <use href="#i-w" x="10" y="110" width="210" height="210"/>
+   <use href="#i-f" x="190" y="70" width="230" height="250"/>
+   <use href="#i-m" x="400" y="120" width="190" height="200"/>
+  </svg>
+ </section>
+ <h1>風・火・水<br>子どもの個性チェック</h1>
+ <p class="lead">毎日の様子に答えるだけで、<br>お子さんの「宝物」と、今日からできる関わり方がわかります。</p>
+ <div class="meta"><span>全24問</span><span>約3分</span><span>保護者の方が答えます</span></div>
+ <p class="note" style="text-align:center;margin-top:-6px">迷ったら「わからない」を選んでも大丈夫。その質問は計算に入れません。</p>
+ <label for="nm">お子さんの呼び名（なくてもOK）</label>
+ <input id="nm" maxlength="12" placeholder="例：はるくん" autocomplete="off">
+ <button class="go" id="start">はじめる</button>
+ <p class="note">このチェックは医療的な診断ではありません。お子さんの個性を知り、関わり方のヒントにするためのものです。</p>
+</main>
+
+<script>
+{
+const Q=[
+ {e:'w',t:'思いついたら、考えるより先に体が動いている'},
+ {e:'f',t:'好きなことには、話しかけても気づかないくらい夢中になる'},
+ {e:'m',t:'新しいことを覚えるのに時間がかかるけれど、一度覚えたら忘れない'},
+ {e:'w',t:'話があちこちに飛んだり、興味がすぐ次のものに移ったりする'},
+ {e:'f',t:'決まった順番や、いつものやり方が変わると強く嫌がる'},
+ {e:'m',t:'字や数字より、見る・さわる・体を動かすほうがわかりやすそう'},
+ {e:'w',t:'じっとしているのが苦手で、体のどこかがいつも動いている'},
+ {e:'f',t:'負けたり思い通りにならなかったりすると、とても怒ったり泣いたりする'},
+ {e:'m',t:'おっとりマイペースで、「のんびり屋さん」と言われる'},
+ {e:'w',t:'寝つきが悪かったり、夜中に目が覚めたりしやすい'},
+ {e:'f',t:'「正しい・まちがい」や「決まり」をとても大切にする'},
+ {e:'m',t:'よく眠るほうで、朝はなかなかエンジンがかからない'},
+ {e:'w',t:'食べる量や好き嫌いが、日によってバラバラ'},
+ {e:'f',t:'暑がりで、お腹がすくと急に機嫌が悪くなる'},
+ {e:'m',t:'始めるまでに時間がかかるけれど、始めたら長く続ける'},
+ {e:'w',t:'そわそわして、落ち着かない日が多い'},
+ {e:'f',t:'イライラしたり、かんしゃくを起こしたりする日が多い'},
+ {e:'m',t:'朝起きられない、だるそうな日が多い'},
+ {e:'w',t:'「どうしよう」「こわい」など、不安そうな言葉が増えた'},
+ {e:'f',t:'「〜じゃなきゃイヤ」というこだわりが、いつもより強い'},
+ {e:'m',t:'ぼーっとして、なかなか動き出せない'},
+ {e:'w',t:'寝つきが悪い日や、夜中に起きる日が増えた'},
+ {e:'f',t:'ちょっとした注意にも、強く言い返すことが増えた'},
+ {e:'m',t:'宿題や支度に、取りかかるまでに時間がかかる'}
+];
+const P1=15;
+const OPT=[['よくある',2],['ときどき',1],['あまりない',0],['わからない',-1]];
+const EL={w:'風',f:'火',m:'水'};
+const T={
+ w:{name:'ひらめきの風の子',lead:'頭の中に、アイデアの風がいつも吹いている子。',
+  about:'思いついたらすぐ動ける行動力があります。興味があちこちに飛ぶのは、心のアンテナがたくさん立っているから。じっとしているより、動きながら考えるほうが得意です。',
+  gifts:['次々にわいてくるアイデアと発想力','思い立ったらすぐ動ける身軽さ','新しいことにワクワクできる好奇心'],
+  tips:[['声かけ','短く、ひとつずつ伝える。「くつ、はこうね」→できたらすぐ「ありがとう」。'],['環境','目に入るものを少なくして、ひとつのことに向かいやすい場所をつくる。'],['毎日のリズム','起きる・食べる・寝る時間をなるべく毎日同じにして、風を落ち着かせる。']],
+  mama:'落ち着きがないのではなく、心のアンテナが元気なだけ。その風は、大きくなったときに新しい道をひらく力になります。'},
+ f:{name:'まっすぐな火の子',lead:'好きなことに、まっすぐ燃えられる子。',
+  about:'一度夢中になると、まわりの声が聞こえないくらい深く集中します。決まった順番やルールを大切にしていて、「いつもと同じ」が安心のもと。思い通りにいかないと強く怒るのは、それだけ真剣だからです。',
+  gifts:['ひとつのことを深くきわめる集中力','ルールや約束を守るまっすぐさ','好きなことへの情熱と、くわしさ'],
+  tips:[['声かけ','予定が変わるときは前もって伝える。「今日は〇〇のあとに△△だよ」。'],['環境','気持ちがこみ上げたときに行ける、クールダウンの場所を決めておく。'],['毎日のリズム','お腹がすいた時と暑い時は火が強くなりやすいので、おやつと涼しさで先回り。']],
+  mama:'頑固なのではなく、自分の大切なものがはっきりしている子。その火は、好きな道をきわめる力になります。'},
+ m:{name:'自分流の水の子',lead:'自分の流れ方で、じっくり進んでいく子。',
+  about:'覚えるのに時間がかかっても、一度しみこんだことはずっと忘れません。決まったやり方が合わないときは、見る・さわる・動くなど、ちがう入り方だとスッと入ることも。おだやかで、まわりをほっとさせる力があります。',
+  gifts:['一度身についたら忘れない、深い記憶','まわりをほっとさせる、おだやかさ','コツコツ続けられる粘り強さ'],
+  tips:[['声かけ','「早く」より「どこまでできた？」。できたところを一緒に見つける。'],['環境','文字だけでなく、絵・色・実物・体の動きなど、その子に合う入り方を探す。'],['毎日のリズム','朝は体を動かしてスイッチを入れる。やることは小さく分けて、ひとつずつ。']],
+  mama:'遅いのではなく、流れ方がちがうだけ。器が合えば、水はどこまでも深くしみこみます。'}
+};
+const C={
+ wf:{name:'ひらめきが燃える子',lead:'アイデアの風が、情熱の火をどんどん大きくする子。',about:'思いついたことに一気に夢中になれる、スピードと集中の両方をもった子です。そのぶん、疲れや「思い通りにならない」気持ちがたまると、一気にあふれることもあります。',mama:'エネルギーいっぱいの子。休む時間も「大切な予定」として入れてあげてください。'},
+ fm:{name:'じっくり燃える子',lead:'好きなことに、深く長く向き合える子。',about:'一度決めたことを、ていねいに続ける力があります。こだわりと粘り強さの両方をもっているので、変化や切り替えには少し時間がかかることも。',mama:'ゆっくりでも、確かに積み上げている子。その子のペースが、いちばんの近道です。'},
+ wm:{name:'自由に流れる子',lead:'軽やかな風と、やわらかな水をもつ子。',about:'想像の世界で遊ぶのが得意で、心がとてもやわらかい子です。そのぶん、気分に波があったり、始めるまでに時間がかかったりすることもあります。',mama:'ふわっとしているようで、心の中はとても豊か。その子の世界を一緒にのぞいてみてください。'},
+ bal:{name:'三つの力をもつ子',lead:'風・火・水の力を、バランスよくもっている子。',about:'場面によって、ひらめきの風・まっすぐな火・じっくりの水が、それぞれ顔を出します。下の「今の心のお天気」を見て、そのとき強く出ている力に合わせてあげるのがコツです。',mama:'どの顔もこの子らしさ。その日の天気に合わせて、ゆるやかに寄りそえば大丈夫です。'}
+};
+const W={
+ w:{name:'風が強い日',icon:'i-w',lead:'最近は、心の風が強めに吹いているみたい。そわそわ・不安・寝つきの悪さが出やすい時期です。',tips:['今日の予定を、朝のうちに言葉や絵で見せておく','お風呂や温かい飲み物で、体をぽかぽかにゆるめる','寝る前の流れ（お風呂→絵本→おやすみ）を毎日同じにする']},
+ f:{name:'日差しが強い日',icon:'i-f',lead:'最近は、心の火が強めに燃えているみたい。イライラ・かんしゃく・「〜じゃなきゃイヤ」が出やすい時期です。',tips:['「そう思ったんだね」と、まず気持ちだけ受け止める（正しさの話はあとで）','暑さと空腹を避ける。おやつと水分で先回り','静かにクールダウンできる場所と、その合図を決めておく']},
+ m:{name:'雨が続く日',icon:'i-m',lead:'最近は、心に水がたまって重たくなっているみたい。朝起きられない・動き出せない・取りかかれないが出やすい時期です。',tips:['「まず1問だけ」「くつ下だけ」と、最初の一歩をうんと小さくする','朝に少し体を動かす（ジャンプ・散歩・ストレッチ）','次の予定は早めに予告して、切り替えの時間をたっぷりとる']},
+ sun:{name:'おだやかな晴れ',icon:'i-sun',lead:'最近は、心のお天気が落ち着いているみたい。今の過ごし方が、この子に合っているサインです。',tips:['うまくいっている毎日の流れを、そのまま続ける','できていることを、言葉にして伝える','ママ自身も、ひと息つく時間をとる']}
+};
+// 各タイプに合ったアプリの案内。url を入れるとボタンが「ひらく」になります（空なら「準備中」）
+const A={
+ w:[{name:'やることカード',desc:'朝の支度や宿題を、絵カードで1つずつ見せる。次にやることが目で見えて、風が落ち着きます。',url:''},
+    {name:'おやすみルーティン',desc:'お風呂→絵本→おやすみの流れを、毎晩同じ順番で案内。寝つきのそわそわに。',url:''}],
+ f:[{name:'きもち温度計',desc:'今の気持ちの温度を色で伝えて、クールダウンの方法を自分で選べる。',url:''},
+    {name:'予定かわるよボード',desc:'予定の変更を、前もって絵と言葉で知らせる。「いつもと違う」の不安をやわらげます。',url:''}],
+ m:[{name:'はじめの一歩タイマー',desc:'「まず1分だけ」を一緒にスタート。動き出すまでの重さを軽くします。',url:''},
+    {name:'できたねシール帳',desc:'小さく分けたやることを、できたらシールで記録。自分のペースの積み重ねが見えます。',url:''}]
+};
+// どの子にも必要な土台のアプリ（タイプに関係なく全員に表示）
+const B=[
+ {name:'まいにちリズム記録',desc:'寝た時間・ごはん・外遊びを1タップで記録。どの気質の子も、まずは毎日のリズムが土台です。',url:''},
+ {name:'きもちのことば図鑑',desc:'表情カードと気持ちのことばで、うまく言えない気持ちを伝える練習ができます。',url:''},
+ {name:'ママのひと息ノート',desc:'ママ自身の気持ちを書き出して整える。ママが落ち着くことが、子どもの安心の土台になります。',url:''}
+];
+const app=document.getElementById('app');
+const home=app.innerHTML;
+let S={step:'home',i:0,ans:[],nm:''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(id,cls='')=>`<svg class="${cls}" viewBox="0 0 140 140" aria-hidden="true"><use href="#${id}" width="140" height="140"/></svg>`;
+const who=()=>S.nm?esc(S.nm):'お子さん';
+
+const card=(icon,a)=>`<div class="app">${ic(icon)}<div><b>${a.name}</b><p>${a.desc}</p></div>${a.url?`<a class="open" href="${esc(a.url)}" target="_blank" rel="noopener">ひらく</a>`:`<span class="soon">準備中</span>`}</div>`;
+function sum(from,to,mx){const r={w:0,f:0,m:0},n={w:0,f:0,m:0},s={};for(let k=from;k<to;k++){const v=S.ans[k];if(v!=null&&v>=0){r[Q[k].e]+=v;n[Q[k].e]++}}for(const e in r)s[e]=n[e]?Math.round(r[e]/(2*n[e])*mx*10)/10:0;return s}
+function typeOf(s){
+ const a=['w','f','m'].map(e=>[e,s[e]]).sort((x,y)=>y[1]-x[1]);
+ if(a[0][1]-a[2][1]<=2)return{key:'bal',top:a.map(x=>x[0])};
+ if(a[0][1]-a[1][1]<=1){const k=['w','f','m'].filter(e=>e===a[0][0]||e===a[1][0]).join('');return{key:k,top:[a[0][0],a[1][0]]}}
+ return{key:a[0][0],top:[a[0][0]]};
+}
+function weatherOf(s){const mx=Math.max(s.w,s.f,s.m);if(mx<=1)return['sun'];return['w','f','m'].filter(e=>s[e]===mx)}
+
+function render(){
+ if(S.step==='home'){app.innerHTML=home;const n=document.getElementById('nm');n.value=S.nm;document.getElementById('start').onclick=()=>{S.nm=n.value.trim();S.step='q';S.i=0;S.ans=[];render()};return}
+ if(S.step==='mid'){
+  app.innerHTML=`<div class="qcard" style="text-align:center">${ic('i-sun')}<h2>前半おつかれさまでした</h2><p>ここからは、<b>この2週間くらいの様子</b>について聞きます。<br>「最近どうかな？」と思い出しながら答えてください。</p><button class="go" id="next">後半へすすむ（9問）</button><button class="back" id="bk">ひとつ戻る</button></div>`;
+  document.getElementById('next').onclick=()=>{S.step='q';render()};
+  document.getElementById('bk').onclick=()=>{S.step='q';S.i=P1-1;render()};
+  window.scrollTo(0,0);return}
+ if(S.step==='q'){
+  const q=Q[S.i],p1=S.i<P1,n=p1?S.i+1:S.i-P1+1,tot=p1?P1:Q.length-P1;
+  app.innerHTML=`<div class="qtop"><span>${p1?'前半：小さい頃からの様子':'後半：この2週間の様子'}</span><span>${n} / ${tot}</span></div>
+  <div class="bar"><i style="width:${Math.round(S.i/Q.length*100)}%"></i></div>
+  <div class="qcard">${ic('i-'+q.e)}<p class="qtext">${q.t}</p>
+  <div class="ans">${OPT.map(([l,v])=>`<button data-v="${v}" aria-pressed="${S.ans[S.i]===v}">${l}</button>`).join('')}</div></div>
+  <button class="back" id="bk">${S.i===0?'はじめに戻る':'ひとつ戻る'}</button>`;
+  app.querySelectorAll('.ans button').forEach(b=>b.onclick=()=>{S.ans[S.i]=+b.dataset.v;
+   if(S.i===P1-1){S.i=P1;S.step='mid'}else if(S.i===Q.length-1){S.step='res'}else S.i++;render()});
+  document.getElementById('bk').onclick=()=>{if(S.i===0)S.step='home';else if(S.i===P1)S.step='mid';else S.i--;render()};
+  window.scrollTo(0,0);return}
+ if(S.step==='res'){
+  const s1=sum(0,P1,10),s2=sum(P1,Q.length,6),ty=typeOf(s1),wx=weatherOf(s2);
+  const single=T[ty.key],c=C[ty.key];
+  const d=single||c;
+  let gifts,tips;
+  if(single){gifts=single.gifts;tips=single.tips}
+  else if(ty.key==='bal'){gifts=[T.w.gifts[0],T.f.gifts[0],T.m.gifts[0]];tips=[T.w.tips[0],T.f.tips[1],T.m.tips[2]]}
+  else{const A=T[ty.top[0]],B=T[ty.top[1]];gifts=[A.gifts[0],B.gifts[0],A.gifts[1],B.gifts[1]];tips=[A.tips[0],B.tips[1],A.tips[2]]}
+  const apps=single?A[ty.key].map(a=>[ty.key,a]):(ty.key==='bal'?['w','f','m']:ty.top).map(e=>[e,A[e][0]]);
+  const icons=(ty.key==='bal'?['w','f','m']:ty.top).map(e=>ic('i-'+e)).join('');
+  const rows=['w','f','m'].map(e=>`<div class="row"><span>${EL[e]}</span><div class="bar"><i style="width:${Math.round(s1[e]*10)}%;background:var(--${e})"></i></div><span>${Math.round(s1[e]*10)}%</span></div>`).join('');
+  const wxh=wx.map(k=>{const x=W[k];return`<div class="weather">${ic(x.icon)}<div><span class="tag">今の心のお天気</span><h3>${x.name}</h3></div></div><p>${x.lead}</p><div class="tips">${x.tips.map(t=>`<div class="tip">${t}</div>`).join('')}</div>`}).join('<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">');
+  app.innerHTML=`<div class="res type"><span class="tag">${who()}の個性タイプは</span><div class="icons">${icons}</div><div class="tname">${d.name}</div><p class="tlead">${d.lead}</p></div>
+  <div class="res"><h3>風・火・水のバランス</h3><div class="rows">${rows}</div></div>
+  <div class="res"><h3>${who()}の宝物</h3><ul class="gifts">${gifts.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+  <div class="res"><h3>どんな子？</h3><p>${d.about}</p></div>
+  <div class="res"><h3>今日からできる関わり方</h3><div class="tips">${tips.map(([k,t])=>`<div class="tip"><b>${k}</b>${t}</div>`).join('')}</div></div>
+  <div class="res">${wxh}</div>
+  <div class="res"><h3>どの子にも必要な、土台のアプリ</h3><p>個性タイプに関係なく、まず整えておきたいことのためのアプリです。</p><div class="apps">${B.map(a=>card('i-sun',a)).join('')}</div></div>
+  <div class="res"><h3>${d.name}に合ったアプリ</h3><div class="apps">${apps.map(([e,a])=>card('i-'+e,a)).join('')}</div></div>
+  <div class="res mama">${d.mama}</div>
+  <div class="btns"><button class="go" id="cp" style="margin:0">結果をコピーする</button><button class="sub" id="again">もう一度チェックする</button><button class="sub" id="re2">「今の心のお天気」だけ答え直す</button></div>
+  <p class="toast" id="toast" aria-live="polite"></p>
+  <p class="note">このチェックは医療的な診断ではありません。睡眠・食事・ことばや学びのことなどで気になる様子が続くときは、かかりつけ医や地域の子育て相談窓口にも相談してみてください。</p>`;
+  document.getElementById('again').onclick=()=>{S={step:'home',i:0,ans:[],nm:S.nm};render()};
+  document.getElementById('re2').onclick=()=>{S.ans=S.ans.slice(0,P1);S.i=P1;S.step='mid';render()};
+  document.getElementById('cp').onclick=async()=>{
+   const txt=`【風・火・水 子どもの個性チェック】\n${S.nm||'お子さん'}の個性タイプ：${d.name}\n${d.lead}\n風${Math.round(s1.w*10)}%・火${Math.round(s1.f*10)}%・水${Math.round(s1.m*10)}%\n宝物：${gifts.join('／')}\n今の心のお天気：${wx.map(k=>W[k].name).join('・')}\n${d.mama}`;
+   const t=document.getElementById('toast');
+   try{await navigator.clipboard.writeText(txt);t.textContent='コピーしました'}catch(e){t.textContent='コピーできませんでした'}};
+  window.scrollTo(0,0);
+ }
+}
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{if(d&&d.step)S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
