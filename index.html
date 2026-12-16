@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>風・火・水 子どもの個性チェック</title>
+<title>子どもの個性チェック</title>
 <meta name="claude:search" content="親が子どもの毎日の様子について24の質問に答えると、ひらめきの風の子・まっすぐな火の子・自分流の水の子など7つの個性タイプと、最近の心のお天気がわかる診断アプリ。結果ではその子の強みと、声かけ・環境・生活リズムの関わり方が表示される。パステル調で、風・火・水のかわいいキャラクターのイラストつき。個性診断、タイプ診断、子育てチェックリスト。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@ h1{font-size:clamp(30px,7vw,44px);line-height:1.15;margin:8px 0 12px;font-weight
 h2{font-size:22px;line-height:1.35;margin:0 0 10px}
 h3{font-size:18px;margin:0 0 8px}
 p{margin:0 0 12px}
-.hero{margin:-20px -16px 0}.hero svg{width:100%;height:auto;display:block}
+.hero{margin:-20px -16px 0;background:#fdf6e3;padding:12px 16px 4px;margin-bottom:8px}.hero img{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
 .lead{text-align:center;color:var(--sub);font-size:17px}
 .meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
 .meta span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px}
@@ -83,18 +83,9 @@ ul.gifts li{background:var(--y);border-radius:14px;padding:10px 14px;font-weight
 
 <main id="app">
  <section class="hero">
-  <svg viewBox="0 0 600 340" role="img" aria-label="風・火・水の3つのキャラクター">
-   <circle cx="30" cy="220" r="175" fill="#fbf4cf"/>
-   <circle cx="610" cy="30" r="130" fill="#f8e1d8"/>
-   <g fill="#f8ee98"><circle cx="250" cy="30" r="9"/><circle cx="300" cy="62" r="5"/><circle cx="360" cy="24" r="7"/><circle cx="420" cy="80" r="5"/><circle cx="200" cy="70" r="4"/><circle cx="560" cy="230" r="8"/><circle cx="520" cy="300" r="5"/><circle cx="150" cy="30" r="6"/></g>
-   <g fill="#eda58f"><path d="M470 160 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/><path d="M110 300 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/></g>
-   <g fill="#e6c766"><path d="M330 300 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/></g>
-   <use href="#i-w" x="10" y="110" width="210" height="210"/>
-   <use href="#i-f" x="190" y="70" width="230" height="250"/>
-   <use href="#i-m" x="400" y="120" width="190" height="200"/>
-  </svg>
+  <img src="hero.png" width="507" height="257" alt="風・火・水の3つのキャラクター">
  </section>
- <h1>風・火・水<br>子どもの個性チェック</h1>
+ <h1>子どもの個性チェック</h1>
  <p class="lead">毎日の様子に答えるだけで、<br>お子さんの「宝物」と、今日からできる関わり方がわかります。</p>
  <div class="meta"><span>全24問</span><span>約3分</span><span>保護者の方が答えます</span></div>
  <p class="note" style="text-align:center;margin-top:-6px">迷ったら「わからない」を選んでも大丈夫。その質問は計算に入れません。</p>
@@ -241,7 +232,7 @@ function render(){
   document.getElementById('again').onclick=()=>{S={step:'home',i:0,ans:[],nm:S.nm};render()};
   document.getElementById('re2').onclick=()=>{S.ans=S.ans.slice(0,P1);S.i=P1;S.step='mid';render()};
   document.getElementById('cp').onclick=async()=>{
-   const txt=`【風・火・水 子どもの個性チェック】\n${S.nm||'お子さん'}の個性タイプ：${d.name}\n${d.lead}\n風${Math.round(s1.w*10)}%・火${Math.round(s1.f*10)}%・水${Math.round(s1.m*10)}%\n宝物：${gifts.join('／')}\n今の心のお天気：${wx.map(k=>W[k].name).join('・')}\n${d.mama}`;
+   const txt=`【子どもの個性チェック】\n${S.nm||'お子さん'}の個性タイプ：${d.name}\n${d.lead}\n風${Math.round(s1.w*10)}%・火${Math.round(s1.f*10)}%・水${Math.round(s1.m*10)}%\n宝物：${gifts.join('／')}\n今の心のお天気：${wx.map(k=>W[k].name).join('・')}\n${d.mama}`;
    const t=document.getElementById('toast');
    try{await navigator.clipboard.writeText(txt);t.textContent='コピーしました'}catch(e){t.textContent='コピーできませんでした'}};
   window.scrollTo(0,0);
